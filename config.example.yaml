@@ -1,0 +1,47 @@
+# Copie ce fichier vers config.yaml puis personnalise-le.
+
+candidat:
+  prenom: "Nemuel"
+  nom: "Dieman"
+  email: "nemuel.dieman@gmail.com"
+  telephone: "+33 6 00 00 00 00"
+  ville: "Paris"
+  linkedin: ""
+  # Formation visée (établissement, rythme d'alternance, date de démarrage)
+  formation: "Master — Lean Manufacturing / Excellence opérationnelle, rythme 3 semaines entreprise / 1 semaine école, démarrage septembre 2026"
+  # Chemin vers ton CV au format Markdown (utilisé pour personnaliser les lettres)
+  cv_markdown: "profile/cv.md"
+  # Chemin vers ton CV PDF (joint aux emails). Laisser vide pour ne rien joindre.
+  cv_pdf: "profile/cv.pdf"
+
+recherche:
+  # Codes ROME pertinents pour le lean manufacturing / l'excellence opérationnelle
+  # H1402 : ingénierie méthodes et industrialisation
+  # H2502 : management et ingénierie de production
+  # H1502 : management et ingénierie qualité industrielle
+  romes: ["H1402", "H2502", "H1502"]
+  # Coordonnées du point de recherche géographique + rayon en km
+  latitude: 48.8566
+  longitude: 2.3522
+  rayon_km: 60
+  # Score minimal (0-100) pour qu'une offre soit retenue
+  score_minimum: 35
+
+envoi:
+  # Plafond quotidien d'envois
+  quota_journalier: 100
+  # Délai minimal entre deux envois (secondes) + aléa ajouté (anti-spam)
+  intervalle_min_s: 45
+  intervalle_alea_s: 60
+  # Relance automatique après N jours sans réponse (commande `followup`)
+  relance_apres_jours: 10
+  # Adresse d'expédition (doit correspondre au compte SMTP)
+  from_email: "nemuel.dieman@gmail.com"
+  from_nom: "Nemuel Dieman"
+
+generation:
+  # Modèle Claude utilisé pour rédiger les lettres
+  model: "claude-opus-4-8"
+  # "claude" = lettres personnalisées via l'API (nécessite ANTHROPIC_API_KEY)
+  # "template" = publipostage simple sans API (dégradé, non recommandé)
+  mode: "claude"
