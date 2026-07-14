@@ -27,6 +27,24 @@ fetch  ->  score  ->  draft  ->  review/approve  ->  send  ->  followup
 
 ## Installation
 
+Après avoir cloné le dépôt, une seule commande :
+
+```bash
+bash install.sh          # Mac / Linux
+```
+
+```powershell
+powershell -ExecutionPolicy Bypass -File install.ps1   # Windows
+```
+
+Le script crée l'environnement virtuel, installe les dépendances et prépare
+`config.yaml`, `.env` et `profile/cv.md` à partir des exemples. Il te reste à
+personnaliser ces 3 fichiers (coordonnées, clé API Anthropic, identifiants SMTP,
+ton parcours) et à placer ton CV PDF dans `profile/cv.pdf`.
+
+<details>
+<summary>Installation manuelle (équivalent)</summary>
+
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
@@ -36,6 +54,7 @@ cp .env.example .env                   # clé API Anthropic + identifiants SMTP
 cp profile/cv.example.md profile/cv.md # remplace par TON parcours (crucial !)
 # place aussi ton CV PDF dans profile/cv.pdf
 ```
+</details>
 
 ## Utilisation quotidienne
 
